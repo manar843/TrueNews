@@ -38,6 +38,7 @@ dependencies:
   google_fonts: ^6.3.2
   provider: ^6.1.5+1
   timeago: ^3.7.1
+  toggle_switch: ^2.3.0
   flutter_localizations:
     sdk: flutter
   intl: any

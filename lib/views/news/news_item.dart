@@ -10,7 +10,8 @@ class NewsItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final cardTheme = Theme.of(context).cardTheme;
 
-    return Container(
+    return
+      Container(
        margin:   EdgeInsets.all(12),
        padding:   EdgeInsets.all(11),
         decoration: ShapeDecoration(
