@@ -19,6 +19,30 @@ class DrawerHome extends StatelessWidget {
           DrawerHeader(child: Text("True News App",
             style: Theme.of(context).textTheme.labelLarge,) ),
           ListTile(
+            leading: isDark
+                ? IconButton(
+              onPressed: () {},
+              icon: Icon(
+                Icons.dark_mode,
+                color: Colors.red,
+                size: 33,
+              ),
+            )
+                : IconButton(
+              onPressed: () {},
+              icon: Icon(
+                Icons.light_mode,
+                color: Colors.black,
+                size: 33,
+              ),
+            ),
+            title: Text(
+              'Go TO Home',
+              style: Theme.of(context).textTheme.labelMedium,
+            ),
+          ),
+
+          ListTile(
             leading:isDark? Icon(Icons.dark_mode,color: Colors.red,size: 33,)
                 :Icon(Icons.light_mode,color: Colors.black,size: 33,),
             title: Text('Dark Mode',style:  Theme.of(context).textTheme.labelMedium),

@@ -32,14 +32,15 @@ static List<CategoryModel> getCategory(bool isDark){
         imagePath:  isDark?AssetsManger.scienceDark:  AssetsManger.science,
         title: 'Science',
         id: 'science'),
-    CategoryModel(
-        imagePath:  isDark?AssetsManger.sportsDark:AssetsManger.sports,
-        title: 'Sports',
-        id: 'sports'),
+
     CategoryModel(
         imagePath: isDark?AssetsManger.technologyDark: AssetsManger.technology,
         title: 'Technology',
         id: 'technology'),
+    CategoryModel(
+        imagePath:  isDark?AssetsManger.sportsDark:AssetsManger.sports,
+        title: 'Sports',
+        id: 'sports'),
   ];
 }
 }

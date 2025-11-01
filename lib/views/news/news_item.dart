@@ -10,10 +10,9 @@ class NewsItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final cardTheme = Theme.of(context).cardTheme;
 
-    return
-      Container(
-       margin:   EdgeInsets.all(12),
-       padding:   EdgeInsets.all(11),
+    return Container(
+        margin:   EdgeInsets.all(12),
+        padding:   EdgeInsets.all(11),
         decoration: ShapeDecoration(
           color: cardTheme.color  ,
           shape: cardTheme.shape ?? RoundedRectangleBorder(
@@ -22,21 +21,21 @@ class NewsItem extends StatelessWidget {
         ),
         child:  Column(
           children: [
-        ClipRRect(
-          borderRadius: BorderRadiusGeometry.circular(16),
-            child: Image.network(articles.urlToImage??'')),
+            ClipRRect(
+                borderRadius: BorderRadiusGeometry.circular(16),
+                child: Image.network(articles.urlToImage??'')),
             Text(articles.title??'' ,
-            style:  Theme.of(context).textTheme.labelMedium,
+              style:  Theme.of(context).textTheme.labelMedium,
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
 
-              Text('By:${articles.author?.substring(0,8) ?? ''}' ,
-                style:  AppStyles.med12gray
-              ),
+                Text('By:${articles.author?.substring(0,8) ?? ''}' ,
+                    style:  AppStyles.med12gray
+                ),
                 Text(
-                   formatTimeAgo(articles.publishedAt),
+                  formatTimeAgo(articles.publishedAt),
                   style: AppStyles.med12gray,
                 ),
 

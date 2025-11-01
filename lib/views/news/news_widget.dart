@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/API/api_manager.dart';
-import 'package:news_app/model/newsResponse.dart';
 import 'package:news_app/views/news/news_item.dart';
+import 'package:news_app/views/news/view_model/news_widget_view_model.dart';
+import 'package:provider/provider.dart';
 import '../../model/sourceResponse.dart';
 
 class NewsWidget extends StatefulWidget {
@@ -15,61 +15,54 @@ class NewsWidget extends StatefulWidget {
 }
 
 class _NewsWidgetState extends State<NewsWidget> {
+  final NewsWidgetViewModel viewModel = NewsWidgetViewModel();
+
+  @override
+  void initState() {
+    super.initState();
+    viewModel.getNews(widget.sources.id!);
+  }
+
   @override
   Widget build(BuildContext context) {
-    return FutureBuilder<NewsResponse>(
-      future: ApiManager.getNews(widget.sources.id??''),
-      builder: (context, snapShot) {
-        if (snapShot.connectionState == ConnectionState.waiting) {
-          return const Center(
-              child: CircularProgressIndicator(color: Colors.red));
-        }
+    return ChangeNotifierProvider.value(
+      value: viewModel,
+      child: Consumer<NewsWidgetViewModel>(
+        builder: (context, viewModel, child) {
+          if (viewModel.errorMsg != null) {
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Text(viewModel.errorMsg!),
+                ElevatedButton(
+                  onPressed: () {
+                    viewModel.getNews(widget.sources.id!);
+                  },
+                  child: Text('Try again'),
+                ),
+              ],
+            );
+          }
 
-        if (snapShot.hasError) {
-          print('Error: ${snapShot.error}');
-          return Center(
-            child: ElevatedButton(
-              onPressed: () {
-                ApiManager.getNews(widget.sources.id??'');
-                setState(() {});
-              },
-              child: const Text('Try Again'),
-            ),
-          );
-        }
-
-        if (!snapShot.hasData || snapShot.data == null) {
-          return const Center(child: Text('No data found'));
-        }
-
-        if (snapShot.data!.status == 'error') {
-          print('Server Error: ${snapShot.data!.message}');
-          return Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(snapShot.data!.message ?? 'Unknown error'),
-              ElevatedButton(
-                onPressed: () {
-                  ApiManager.getNews(widget.sources.id??'');
-                  setState(() {});},
-                child: const Text('Try Again'),
-              ),
-            ],
-          );
-        }
-
-        var newsList = snapShot.data!.articles!;
-        return SizedBox(
-       height: 696,
-          child: ListView.builder(
-            itemCount: newsList.length,
-            itemBuilder: (context, index) {
+          if (viewModel.newsList == null) {
+            return const Center(
+              child: CircularProgressIndicator(color: Colors.red),
+            );
+          } else {
+            final newsList = viewModel.newsList!;
+            return SizedBox(
+                height: 696,
+                child: ListView.builder(
+                itemCount: newsList.length,
+                itemBuilder: (context, index) {
 
               return NewsItem(articles: newsList[index]);
             },
-          ),
-        );
-      },
+                )
+          );
+          }
+        },
+      ),
     );
   }
 }

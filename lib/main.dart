@@ -36,8 +36,7 @@ class MyApp extends StatelessWidget {
   routes:{
     SplashScreen.routeName:(context)=>SplashScreen(),
     HomeScreen.routeName:(context)=>HomeScreen(),
-    CategoryDetails.routeName:(context)=>CategoryDetails()
-  } ,
+   } ,
       locale: Locale(languageProvider.appLanguage),
       theme: MyThemeData.lightTheme,
       darkTheme: MyThemeData.darkTheme,

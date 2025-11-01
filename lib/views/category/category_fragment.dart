@@ -1,12 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:news_app/model/category_model.dart';
+import 'package:news_app/utils/app_styles.dart';
 import 'package:provider/provider.dart';
+import 'package:toggle_switch/toggle_switch.dart';
 
 import '../../provider/app_theme_provider.dart';
+import '../../utils/app_color.dart';
 
 class CategoryFragment extends StatelessWidget {
   List<CategoryModel> categoryList = [];
-
+  Function onViewAll;
+  CategoryFragment({required this.onViewAll});
   @override
   Widget build(BuildContext context) {
     final themeProvider = Provider.of<AppThemeProvider>(context);
@@ -20,7 +24,7 @@ class CategoryFragment extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-           
+
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(
@@ -55,6 +59,7 @@ class CategoryFragment extends StatelessWidget {
                     ],
                   ),
                   child: Stack(
+                    alignment: index%2==0? Alignment.bottomRight: Alignment.bottomLeft,
                     children: [
                       ClipRRect(
                         borderRadius: BorderRadius.circular(16),
@@ -79,18 +84,75 @@ class CategoryFragment extends StatelessWidget {
                         ),
                       ),
                       Positioned(
-                        bottom: 12,
-                        left: 16,
+                        top: 12,
+                        right: index % 2 == 0 ? 16 : null,
+                        left: index % 2 != 0 ? 16 : null,
                         child: Text(
-                          category.title,
+                          isDark?
+                          category.title:'',
                           style: TextStyle(
-                            color: Colors.white,
-                            fontSize: 20,
+                            color: Colors.black,
+                            fontSize: 25,
                             fontWeight: FontWeight.bold,
-                            letterSpacing: 0.5,
+
                           ),
                         ),
                       ),
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: ToggleSwitch(
+                          minWidth: 90.0,
+                          cornerRadius: 20.0,
+                          activeBgColors: isDark
+                              ? [
+                            [Colors.grey],
+                            [AppColor.DarkBlueColor],
+
+                          ]
+                              : [
+                            [Colors.grey],
+                            [Colors.black],
+                          ],
+                          activeFgColor: Colors.white,
+                          inactiveBgColor: Colors.grey,
+                          inactiveFgColor: Colors.white,
+                          initialLabelIndex: 1,
+                          totalSwitches: 2,
+
+                          customWidgets: [
+
+                            Center(
+                              child: Text(
+                                'View All',
+                                style: TextStyle(
+                                  color: Colors.white,
+                                  fontSize: 16,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+
+
+                            Center(
+                              child: Icon(
+                                Icons.arrow_forward_ios,
+                                color: Colors.white,
+                                size: 18,
+                              ),
+                            ),
+                          ],
+                          radiusStyle: true,
+                          onToggle: (index1) {
+                            onViewAll(categoryList[index]);
+                           },
+                        ),
+                      )
+
+
+
+
+
+
                     ],
                   ),
                 );

@@ -10,11 +10,12 @@ class ApiManager {
   /*
 https://newsapi.org/v2/top-headlines/sources?apiKey=6878b8270ae54282b04718a51011b554
  */
-  static Future<SourceResponse> getSource() async {
+  static Future<SourceResponse> getSource(String categoryId) async {
     print('  getSource() called');
 
     Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.sourceApi, {
       'apiKey': ApiConstants.apiKey,
+      'categoryId':categoryId
     });
     print('  URL: $url');
 
