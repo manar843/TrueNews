@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/model/category_model.dart';
-import 'package:news_app/views/category/viewModel/catagory_details_view_model.dart';
-import 'package:news_app/views/category/widget/source_tab_widget.dart';
-import 'package:provider/provider.dart';
+ import 'package:news_app/views/category/widget/source_tab_widget.dart';
+import 'cubit/catagory_cubit.dart';
 
 class CategoryDetails extends StatefulWidget {
   final CategoryModel categoryModel;
+
   CategoryDetails({required this.categoryModel});
 
   @override
@@ -13,7 +14,7 @@ class CategoryDetails extends StatefulWidget {
 }
 
 class _CategoryDetailsState extends State<CategoryDetails> {
-  final CategoryDetailsViewModel viewModel = CategoryDetailsViewModel();
+  final CategoryCubit viewModel = CategoryCubit();
 
   @override
   void initState() {
@@ -23,15 +24,17 @@ class _CategoryDetailsState extends State<CategoryDetails> {
 
   @override
   Widget build(BuildContext context) {
-    return ChangeNotifierProvider.value(
-      value: viewModel,
-      child: Consumer<CategoryDetailsViewModel>(
-        builder: (context, viewModel, child) {
-          if (viewModel.errorMsg != null) {
+    return BlocProvider(
+      create: (context) => viewModel,
+      child: BlocBuilder<CategoryCubit, CategoryState>(
+        builder: (context, CategoryState) {
+          if (CategoryState is CategoryLoadingState) {
+            return Center(child: CircularProgressIndicator(color: Colors.red));
+          } else if (CategoryState is CategoryErrorState) {
             return Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Text(viewModel.errorMsg!),
+                Text(CategoryState.errorMsg!),
                 ElevatedButton(
                   onPressed: () {
                     viewModel.getSource(widget.categoryModel.id);
@@ -40,17 +43,42 @@ class _CategoryDetailsState extends State<CategoryDetails> {
                 ),
               ],
             );
+          } else if (CategoryState is CategorySuccessState) {
+            return SourceTabWidget(SourceList: CategoryState.sourcesList!);
           }
-
-          if (viewModel.sourcesList == null) {
-            return Center(
-              child: CircularProgressIndicator(color: Colors.red),
-            );
-          } else {
-            return SourceTabWidget(SourceList: viewModel.sourcesList!);
-          }
+          return Container();
         },
       ),
     );
   }
 }
+//   ChangeNotifierProvider.value(
+//   value: viewModel,
+//   child: Consumer<CategoryDetailsViewModel>(
+//     builder: (context, viewModel, child) {
+//       if (viewModel.errorMsg != null) {
+//         return Column(
+//           mainAxisAlignment: MainAxisAlignment.center,
+//           children: [
+//             Text(viewModel.errorMsg!),
+//             ElevatedButton(
+//               onPressed: () {
+//                 viewModel.getSource(widget.categoryModel.id);
+//               },
+//               child: Text('Try again'),
+//             ),
+//           ],
+//         );
+//       }
+//
+//       if (viewModel.sourcesList == null) {
+//         return Center(
+//           child: CircularProgressIndicator(color: Colors.red),
+//         );
+//       } else {
+//         return SourceTabWidget(SourceList: viewModel.sourcesList!);
+//       }
+//     },
+//   ),
+// );
+
