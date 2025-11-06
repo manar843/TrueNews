@@ -10,7 +10,7 @@ class ApiManager {
   /*
 https://newsapi.org/v2/top-headlines/sources?apiKey=6878b8270ae54282b04718a51011b554
  */
-  static Future<SourceResponse> getSource(String categoryId) async {
+    Future<SourceResponse> getSource(String categoryId) async {
     print('  getSource() called');
 
     Uri url = Uri.https(ApiConstants.baseUrl, EndPoints.sourceApi, {
@@ -39,7 +39,7 @@ https://newsapi.org/v2/top-headlines/sources?apiKey=6878b8270ae54282b04718a51011
   /*
   https://newsapi.org/v2/everything?q=bitcoin&apiKey=6878b8270ae54282b04718a51011b554
   */
-static Future<NewsResponse > getNews(String sourceId) async {
+  Future<NewsResponse > getNews(String sourceId) async {
   Uri url=Uri.https(ApiConstants.baseUrl,EndPoints.newsApi,
       {
         "apiKey": ApiConstants.apiKey,

@@ -1,5 +1,6 @@
-part of 'catagory_cubit.dart';
 
+
+import '../../../model/sourceResponse.dart';
 
 abstract class CategoryState {}
 

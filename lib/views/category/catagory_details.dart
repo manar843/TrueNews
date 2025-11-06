@@ -3,6 +3,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:news_app/model/category_model.dart';
  import 'package:news_app/views/category/widget/source_tab_widget.dart';
 import 'cubit/catagory_cubit.dart';
+import 'cubit/catagory_state.dart';
 
 class CategoryDetails extends StatefulWidget {
   final CategoryModel categoryModel;
@@ -24,9 +25,11 @@ class _CategoryDetailsState extends State<CategoryDetails> {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
+    return
+      BlocProvider(
       create: (context) => viewModel,
       child: BlocBuilder<CategoryCubit, CategoryState>(
+       // bloc:viewModel ,
         builder: (context, CategoryState) {
           if (CategoryState is CategoryLoadingState) {
             return Center(child: CircularProgressIndicator(color: Colors.red));
